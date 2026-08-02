@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/hatsem78/microservices-config-data.git
+          username: xxxx
+          password: xxxxxx
+          clone-on-start: true
+          default-label: main
+server:
+  port: 8888
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0  # Captura el 100% de las trazas para desarrollo
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/logs
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
+  endpoint:
+    health:
+      show-details: always
+  health:
+    circuitbreakers:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        # Importante: Mantener 'prometheus' para la recolección de métricas en Grafana
+        include: "refresh, health, prometheus"
+
+# ✅ CORRELACIÓN DE LOGS (TraceID y SpanID en consola de IntelliJ/Docker)
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:},%X{trace_id:-},%X{span_id:-}]"

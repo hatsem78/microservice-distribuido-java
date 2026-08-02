@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+    <appender name="OTEL" class="io.opentelemetry.instrumentation.logback.appender.v1_0.OpenTelemetryAppender"/>
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="OTEL"/>
+    </root>
+</configuration>
+
+<!--
+    Escala de niveles
+    ERROR: Algo fallo, fallo critico que detienen la operación ejemplo base de datos caída
+           fallo de alguna api externa.
+    WARN: Cuidado algo raro paso, Problemas que no detienen a la app, pero hay que revisar
+
+    INFO: Es el standar, informa eventos importantes o secuencias para seguir una operatoria
+
+    TRAGE: La lupa total, el nivel mas ruidoso Muestra el paso a paso interno del código.
+-->
